@@ -1,6 +1,6 @@
 ---
 name: reforge
-description: Redesign landing pages and mobile onboarding flows with intentional typography, composition, background treatments, and clearer conversion paths. Use for landing-page redesigns, visual polish, or onboarding improvements; not general backend work.
+description: Redesign landing pages and mobile onboarding flows with intentional typography, composition, background treatments, and clearer conversion paths. Use for landing-page redesigns, visual polish, or onboarding improvements; not general backend work. For sites built around interactive 3D or WebGL, use reforge-3d if available.
 ---
 
 # Reforge

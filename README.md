@@ -1,10 +1,21 @@
 # Reforge
 
-**Give your coding agent a practical design process for better landing pages and mobile onboarding.**
+**Give your coding agent a practical design process for better landing pages, mobile onboarding, and interactive 3D websites.**
 
 Reforge is a reusable set of instructions for your AI coding agent. It helps the agent audit your existing UI, improve the design in your project, and check the result. It focuses on clear messaging, thoughtful layouts, readable typography, and usable interactions while preserving your brand by default.
 
-[Quick start](#quick-start) · [Examples](#example-prompts) · [Before & after](#before-and-after) · [How it works](#how-it-works) · [FAQ](#faq) · [Contributing](#contributing)
+[Choose a skill](#choose-a-skill) · [Quick start](#quick-start) · [Reforge 3D](#reforge-3d) · [Examples](#example-prompts) · [Before & after](#before-and-after) · [How it works](#how-it-works) · [FAQ](#faq) · [Contributing](#contributing)
+
+## Choose a skill
+
+This repository contains two independent skills. Install either one, or both.
+
+| Skill | Use it for | Default approach |
+| --- | --- | --- |
+| **`reforge`** | Landing-page redesigns, visual polish, and mobile onboarding | Preserves your brand and improves what is there |
+| **`reforge-3d`** | 3D product launches, agency sites, configurators, and scroll-driven brand sites | Builds one signature interaction around a clear path to purchase |
+
+The quick start below uses `reforge`. For 3D sites, see [Reforge 3D](#reforge-3d).
 
 ## Quick start
 
@@ -52,6 +63,34 @@ For manual installation, clone this repository and copy the entire `skills/refor
 See the [skills.sh documentation](https://skills.sh/docs) for installation help and supported agents. Reforge needs no separate service or API key; it uses the tools available to your coding agent.
 
 </details>
+
+## Reforge 3D
+
+Reforge 3D helps your agent build premium interactive sites that also sell. It starts with the offer and a complete static page, then adds a 3D moment that shows the visitor a reason to buy.
+
+```bash
+npx skills add gurshaan17/reforge --skill reforge-3d
+```
+
+```text
+/reforge-3d build a launch site for our ceramic pour-over coffee set.
+Buyers are home coffee enthusiasts. The primary action is ordering the
+$120 set. The product model is in assets/, and photos are in public/.
+Let visitors explore the set in 3D and make ordering easy on mobile.
+```
+
+For the best result, supply the offer, price, audience, primary action, real proof, and a product model or strong photography. The skill covers:
+
+| Guide | What it covers |
+| --- | --- |
+| [Client projects](skills/reforge-3d/references/client-projects.md) | Intake, scope, previews, feedback, and handover for customer work. |
+| [Concept](skills/reforge-3d/references/concept.md) | Finding a signature interaction specific to the brand. |
+| [Selling](skills/reforge-3d/references/selling.md) | Offer, evidence, pricing, forms, and calls to action. |
+| [Typography](skills/reforge-3d/references/typography.md) | Lean type systems and composing text with 3D objects. |
+| [Scene](skills/reforge-3d/references/scene.md) | Models, materials, lighting, and framing. |
+| [Choreography](skills/reforge-3d/references/choreography.md) | Scroll sequences, camera movement, and reduced motion. |
+| [Components](skills/reforge-3d/references/components.md) | Turntables, configurators, and tactile controls. |
+| [Performance](skills/reforge-3d/references/performance.md) | Loading, rendering, fallbacks, and testing. |
 
 ## When to use Reforge
 
@@ -180,17 +219,30 @@ reforge/
 ├── README.md
 ├── assets/                     # README screenshots
 └── skills/
-    └── reforge/
-        ├── SKILL.md             # Main agent instructions
+    ├── reforge/
+    │   ├── SKILL.md             # Main agent instructions
+    │   ├── agents/
+    │   │   └── openai.yaml      # Interface metadata for compatible agents
+    │   └── references/
+    │       ├── backgrounds.md
+    │       ├── composition.md
+    │       └── onboarding.md
+    └── reforge-3d/
+        ├── SKILL.md
         ├── agents/
-        │   └── openai.yaml      # Interface metadata for compatible agents
+        │   └── openai.yaml
         └── references/
-            ├── backgrounds.md
-            ├── composition.md
-            └── onboarding.md
+            ├── choreography.md
+            ├── client-projects.md
+            ├── components.md
+            ├── concept.md
+            ├── performance.md
+            ├── scene.md
+            ├── selling.md
+            └── typography.md
 ```
 
-Start with [SKILL.md](skills/reforge/SKILL.md) to understand or modify the workflow. The complete installable skill lives under `skills/reforge/`; the repository's screenshot assets are for this README.
+Start with a skill's `SKILL.md` to understand or modify its workflow: [Reforge](skills/reforge/SKILL.md) or [Reforge 3D](skills/reforge-3d/SKILL.md). Each folder under `skills/` is a complete installable skill and must not depend on files in the other; the repository's screenshot assets are for this README.
 
 ## Contributing
 
@@ -198,7 +250,7 @@ Start with [SKILL.md](skills/reforge/SKILL.md) to understand or modify the workf
 
 For a pull request:
 
-- Edit the skill files under `skills/reforge/` and update usage documentation when needed.
+- Edit the relevant skill under `skills/` and update usage documentation when needed.
 - Keep valid `name` and `description` frontmatter in `SKILL.md`, and check that local reference links resolve.
 - Explain the observed problem, your change, and how you evaluated it.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reforge 3D"
+  short_description: "Build premium interactive 3D sites that sell"
+  default_prompt: "Use $reforge-3d to design and build a premium interactive 3D website that makes visitors want to buy."
